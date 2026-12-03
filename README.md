@@ -1,5 +1,4 @@
-# Hello, this is the repository for the chart editor.
-# I hope you have a nice day. :)
+# Hello, this is the repository for the chart editor. I hope you have a nice day. :)
 
 ## Credits:
 
