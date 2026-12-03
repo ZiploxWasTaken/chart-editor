@@ -6,7 +6,7 @@
     <link rel="icon" type="image/png" href="images/icons/icon.png">
     <title>Chart Editor</title>
     <script>
-        const versionString = "1.0.0";
+        const versionString = "1.0.1";
     </script>
     <style>
         * {
@@ -44,7 +44,7 @@
 
         .version-badge {
             position: fixed;
-            bottom: 12px;
+            top: 12px;
             right: 12px;
             background: rgba(0, 0, 0, 0.75);
             color: #ffffff;
@@ -76,26 +76,50 @@
 
     <div id="background-container"></div>
 
-    <iframe id="chart-editor" allowtransparency="true"></iframe>
+    <iframe id="chart-editor"></iframe>
 
     <div class="version-badge" id="version-display"></div>
 
     <script>
-        document.getElementById('chart-editor').src = `./versions/${versionString}/index.html`;
-        document.getElementById('version-display').textContent = `v${versionString}`;
-        const backgroundImages = [
-            "1.png"
-        ];
+    const iframe = document.getElementById('chart-editor');
+    iframe.src = `./versions/${versionString}/index.html`;
+    
+    const versionBadge = document.getElementById('version-display');
+    versionBadge.textContent = `v${versionString}`;
 
-        function setRandomBackground() {
-            if (backgroundImages.length > 0) {
-                const randomIndex = Math.floor(Math.random() * backgroundImages.length);
-                const imagePath = `images/backgrounds/${backgroundImages[randomIndex]}`;
-                document.getElementById('background-container').style.backgroundImage = `url('${imagePath}')`;
-            }
+    iframe.addEventListener('load', () => {
+        try {
+            // 1. Hide the version badge on the parent page once loaded
+            versionBadge.style.display = 'none';
+
+            // 2. Inject transparency styles into the iframe
+            const iframeDoc = iframe.contentDocument || iframe.contentWindow.document;
+            const overrideStyle = iframeDoc.createElement('style');
+            overrideStyle.textContent = `
+                body, html, #app, .app, canvas {
+                    background-color: transparent !important;
+                    background: transparent !important;
+                }
+            `;
+            iframeDoc.head.appendChild(overrideStyle);
+        } catch (e) {
+            console.error("Could not apply iframe updates:", e);
         }
+    });
 
-        setRandomBackground();
-    </script>
+    const backgroundImages = [
+        "1.png"
+    ];
+
+    function setRandomBackground() {
+        if (backgroundImages.length > 0) {
+            const randomIndex = Math.floor(Math.random() * backgroundImages.length);
+            const imagePath = `images/backgrounds/${backgroundImages[randomIndex]}`;
+            document.getElementById('background-container').style.backgroundImage = `url('${imagePath}')`;
+        }
+    }
+
+    setRandomBackground();
+</script>
 </body>
 </html>

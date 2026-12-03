@@ -9,4 +9,4 @@
 * Sample Chart Created by ZiploxWasTaken
 * Tool for modding Scratch's Smooth Saturday. https://turbowarp.org/609230073
 
-**Latest version: 1.0.0**
+**Latest version: 1.0.1**
